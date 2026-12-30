@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1733.91 191.08">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 187.08)">
+<title>CDC</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-187.08 1729.91,-187.08 1729.91,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_pipeline</title>
+<path fill="#f3f8f1" stroke="#999999" d="M637.26,-77.08C637.26,-77.08 1188.94,-77.08 1188.94,-77.08 1194.94,-77.08 1200.94,-83.08 1200.94,-89.08 1200.94,-89.08 1200.94,-163.08 1200.94,-163.08 1200.94,-169.08 1194.94,-175.08 1188.94,-175.08 1188.94,-175.08 637.26,-175.08 637.26,-175.08 631.26,-175.08 625.26,-169.08 625.26,-163.08 625.26,-163.08 625.26,-89.08 625.26,-89.08 625.26,-83.08 631.26,-77.08 637.26,-77.08"/>
+<text xml:space="preserve" text-anchor="middle" x="913.1" y="-157.58" font-family="Helvetica,sans-Serif" font-size="15.00">CDC pipeline (Python)</text>
+</g>
+<!-- dashboard -->
+<g id="node1" class="node">
+<title>dashboard</title>
+<path fill="white" stroke="black" d="M146.02,-149.16C146.02,-149.16 12,-149.16 12,-149.16 6,-149.16 0,-143.16 0,-137.16 0,-137.16 0,-87 0,-87 0,-81 6,-75 12,-75 12,-75 146.02,-75 146.02,-75 152.02,-75 158.02,-81 158.02,-87 158.02,-87 158.02,-137.16 158.02,-137.16 158.02,-143.16 152.02,-149.16 146.02,-149.16"/>
+<text xml:space="preserve" text-anchor="middle" x="79.01" y="-125.58" font-family="Helvetica,sans-Serif" font-size="15.00">Dashboard</text>
+<text xml:space="preserve" text-anchor="middle" x="79.01" y="-107.58" font-family="Helvetica,sans-Serif" font-size="15.00">compares Postgres</text>
+<text xml:space="preserve" text-anchor="middle" x="79.01" y="-89.58" font-family="Helvetica,sans-Serif" font-size="15.00">and Redis</text>
+</g>
+<!-- postgres -->
+<g id="node2" class="node">
+<title>postgres</title>
+<path fill="#dbe9f6" stroke="black" d="M466.45,-149.16C466.45,-149.16 319.08,-149.16 319.08,-149.16 313.08,-149.16 307.08,-143.16 307.08,-137.16 307.08,-137.16 307.08,-87 307.08,-87 307.08,-81 313.08,-75 319.08,-75 319.08,-75 466.45,-75 466.45,-75 472.45,-75 478.45,-81 478.45,-87 478.45,-87 478.45,-137.16 478.45,-137.16 478.45,-143.16 472.45,-149.16 466.45,-149.16"/>
+<text xml:space="preserve" text-anchor="middle" x="392.76" y="-125.58" font-family="Helvetica,sans-Serif" font-size="15.00">PostgreSQL</text>
+<text xml:space="preserve" text-anchor="middle" x="392.76" y="-107.58" font-family="Helvetica,sans-Serif" font-size="15.00">source of truth</text>
+<text xml:space="preserve" text-anchor="middle" x="392.76" y="-89.58" font-family="Helvetica,sans-Serif" font-size="15.00">logical replication slot</text>
+</g>
+<!-- dashboard&#45;&gt;postgres -->
+<g id="edge3" class="edge">
+<title>dashboard-&gt;postgres</title>
+<path fill="none" stroke="#444444" d="M169.62,-112.08C208.93,-112.08 255.15,-112.08 295.22,-112.08"/>
+<polygon fill="#444444" stroke="#444444" points="169.79,-108.58 159.79,-112.08 169.79,-115.58 169.79,-108.58"/>
+<polygon fill="#444444" stroke="#444444" points="295.1,-115.58 305.1,-112.08 295.1,-108.58 295.1,-115.58"/>
+<text xml:space="preserve" text-anchor="middle" x="232.55" y="-115.98" font-family="Helvetica,sans-Serif" font-size="13.00">edits and status</text>
+</g>
+<!-- reader -->
+<g id="node3" class="node">
+<title>reader</title>
+<path fill="white" stroke="black" d="M767.65,-141.16C767.65,-141.16 645.26,-141.16 645.26,-141.16 639.26,-141.16 633.26,-135.16 633.26,-129.16 633.26,-129.16 633.26,-97 633.26,-97 633.26,-91 639.26,-85 645.26,-85 645.26,-85 767.65,-85 767.65,-85 773.65,-85 779.65,-91 779.65,-97 779.65,-97 779.65,-129.16 779.65,-129.16 779.65,-135.16 773.65,-141.16 767.65,-141.16"/>
+<text xml:space="preserve" text-anchor="middle" x="706.45" y="-117.58" font-family="Helvetica,sans-Serif" font-size="15.00">Reader</text>
+<text xml:space="preserve" text-anchor="middle" x="706.45" y="-99.58" font-family="Helvetica,sans-Serif" font-size="15.00">decodes changes</text>
+</g>
+<!-- postgres&#45;&gt;reader -->
+<g id="edge4" class="edge">
+<title>postgres-&gt;reader</title>
+<path fill="none" stroke="#444444" d="M478.94,-112.35C523.29,-112.5 577.33,-112.67 621.51,-112.81"/>
+<polygon fill="#444444" stroke="#444444" points="621.28,-116.31 631.29,-112.84 621.31,-109.31 621.28,-116.31"/>
+<text xml:space="preserve" text-anchor="middle" x="555.86" y="-116.63" font-family="Helvetica,sans-Serif" font-size="13.00">row changes</text>
+</g>
+<!-- reader&#45;&gt;postgres -->
+<g id="edge5" class="edge">
+<title>reader-&gt;postgres</title>
+<path fill="none" stroke="#444444" stroke-dasharray="5,2" d="M633,-90.02C623.42,-87.74 613.66,-85.78 604.26,-84.48 561.64,-78.57 550.17,-79.37 507.45,-84.48 501.74,-85.16 495.89,-86.03 490.02,-87.04"/>
+<polygon fill="#444444" stroke="#444444" points="489.4,-83.6 480.21,-88.86 490.68,-90.48 489.4,-83.6"/>
+<text xml:space="preserve" text-anchor="middle" x="555.86" y="-88.38" font-family="Helvetica,sans-Serif" font-size="13.00">confirm progress</text>
+</g>
+<!-- queue -->
+<g id="node4" class="node">
+<title>queue</title>
+<path fill="white" stroke="black" d="M961.39,-141.16C961.39,-141.16 850.65,-141.16 850.65,-141.16 844.65,-141.16 838.65,-135.16 838.65,-129.16 838.65,-129.16 838.65,-97 838.65,-97 838.65,-91 844.65,-85 850.65,-85 850.65,-85 961.39,-85 961.39,-85 967.39,-85 973.39,-91 973.39,-97 973.39,-97 973.39,-129.16 973.39,-129.16 973.39,-135.16 967.39,-141.16 961.39,-141.16"/>
+<text xml:space="preserve" text-anchor="middle" x="906.02" y="-117.58" font-family="Helvetica,sans-Serif" font-size="15.00">Bounded queue</text>
+<text xml:space="preserve" text-anchor="middle" x="906.02" y="-99.58" font-family="Helvetica,sans-Serif" font-size="15.00">backpressure</text>
+</g>
+<!-- reader&#45;&gt;queue -->
+<g id="edge1" class="edge">
+<title>reader-&gt;queue</title>
+<path fill="none" stroke="#444444" d="M779.9,-113.08C795.23,-113.08 811.47,-113.08 827,-113.08"/>
+<polygon fill="#444444" stroke="#444444" points="826.64,-116.58 836.64,-113.08 826.64,-109.58 826.64,-116.58"/>
+</g>
+<!-- writer -->
+<g id="node5" class="node">
+<title>writer</title>
+<path fill="white" stroke="black" d="M1180.94,-141.16C1180.94,-141.16 1044.39,-141.16 1044.39,-141.16 1038.39,-141.16 1032.39,-135.16 1032.39,-129.16 1032.39,-129.16 1032.39,-97 1032.39,-97 1032.39,-91 1038.39,-85 1044.39,-85 1044.39,-85 1180.94,-85 1180.94,-85 1186.94,-85 1192.94,-91 1192.94,-97 1192.94,-97 1192.94,-129.16 1192.94,-129.16 1192.94,-135.16 1186.94,-141.16 1180.94,-141.16"/>
+<text xml:space="preserve" text-anchor="middle" x="1112.66" y="-117.58" font-family="Helvetica,sans-Serif" font-size="15.00">Writer</text>
+<text xml:space="preserve" text-anchor="middle" x="1112.66" y="-99.58" font-family="Helvetica,sans-Serif" font-size="15.00">batching and retries</text>
+</g>
+<!-- queue&#45;&gt;writer -->
+<g id="edge2" class="edge">
+<title>queue-&gt;writer</title>
+<path fill="none" stroke="#444444" d="M973.74,-113.08C988.76,-113.08 1004.95,-113.08 1020.76,-113.08"/>
+<polygon fill="#444444" stroke="#444444" points="1020.68,-116.58 1030.68,-113.08 1020.68,-109.58 1020.68,-116.58"/>
+</g>
+<!-- redis -->
+<g id="node6" class="node">
+<title>redis</title>
+<path fill="#f8dcd8" stroke="black" d="M1713.91,-129.16C1713.91,-129.16 1578.22,-129.16 1578.22,-129.16 1572.22,-129.16 1566.22,-123.16 1566.22,-117.16 1566.22,-117.16 1566.22,-67 1566.22,-67 1566.22,-61 1572.22,-55 1578.22,-55 1578.22,-55 1713.91,-55 1713.91,-55 1719.91,-55 1725.91,-61 1725.91,-67 1725.91,-67 1725.91,-117.16 1725.91,-117.16 1725.91,-123.16 1719.91,-129.16 1713.91,-129.16"/>
+<text xml:space="preserve" text-anchor="middle" x="1646.06" y="-105.58" font-family="Helvetica,sans-Serif" font-size="15.00">Redis</text>
+<text xml:space="preserve" text-anchor="middle" x="1646.06" y="-87.58" font-family="Helvetica,sans-Serif" font-size="15.00">fast copy</text>
+<text xml:space="preserve" text-anchor="middle" x="1646.06" y="-69.58" font-family="Helvetica,sans-Serif" font-size="15.00">version check (Lua)</text>
+</g>
+<!-- writer&#45;&gt;redis -->
+<g id="edge6" class="edge">
+<title>writer-&gt;redis</title>
+<path fill="none" stroke="#444444" d="M1193.07,-110.04C1224.76,-108.82 1261.57,-107.39 1294.93,-106.08 1383.21,-102.61 1484.01,-98.57 1554.72,-95.73"/>
+<polygon fill="#444444" stroke="#444444" points="1554.44,-99.24 1564.29,-95.34 1554.15,-92.25 1554.44,-99.24"/>
+<text xml:space="preserve" text-anchor="middle" x="1398.37" y="-108.74" font-family="Helvetica,sans-Serif" font-size="13.00">ordered writes</text>
+</g>
+<!-- dlq -->
+<g id="node7" class="node">
+<title>dlq</title>
+<path fill="#fff1c7" stroke="black" d="M1460.81,-56.16C1460.81,-56.16 1335.93,-56.16 1335.93,-56.16 1329.93,-56.16 1323.93,-50.16 1323.93,-44.16 1323.93,-44.16 1323.93,-12 1323.93,-12 1323.93,-6 1329.93,0 1335.93,0 1335.93,0 1460.81,0 1460.81,0 1466.81,0 1472.81,-6 1472.81,-12 1472.81,-12 1472.81,-44.16 1472.81,-44.16 1472.81,-50.16 1466.81,-56.16 1460.81,-56.16"/>
+<text xml:space="preserve" text-anchor="middle" x="1398.37" y="-32.58" font-family="Helvetica,sans-Serif" font-size="15.00">Dead-letter queue</text>
+<text xml:space="preserve" text-anchor="middle" x="1398.37" y="-14.58" font-family="Helvetica,sans-Serif" font-size="15.00">Postgres table</text>
+</g>
+<!-- writer&#45;&gt;dlq -->
+<g id="edge7" class="edge">
+<title>writer-&gt;dlq</title>
+<path fill="none" stroke="#444444" d="M1193.07,-89.29C1230.37,-78.11 1274.86,-64.78 1312.79,-53.42"/>
+<polygon fill="#444444" stroke="#444444" points="1313.8,-56.77 1322.37,-50.55 1311.79,-50.07 1313.8,-56.77"/>
+<text xml:space="preserve" text-anchor="middle" x="1258.43" y="-82.09" font-family="Helvetica,sans-Serif" font-size="13.00">failed events</text>
+</g>
+<!-- dlq&#45;&gt;redis -->
+<g id="edge8" class="edge">
+<title>dlq-&gt;redis</title>
+<path fill="none" stroke="#444444" stroke-dasharray="5,2" d="M1473.08,-47.28C1498.8,-53.98 1527.95,-61.58 1554.86,-68.58"/>
+<polygon fill="#444444" stroke="#444444" points="1553.81,-71.93 1564.37,-71.06 1555.57,-65.15 1553.81,-71.93"/>
+<text xml:space="preserve" text-anchor="middle" x="1519.51" y="-67.81" font-family="Helvetica,sans-Serif" font-size="13.00">replay</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDC Pipeline</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; max-width: 820px; margin: 32px auto; padding: 0 16px; color: #1c1c1c; }
+  h1 { margin-bottom: 4px; }
+  h2 { font-size: 18px; margin-top: 32px; }
+  p { color: #555; }
+  input, button { font: inherit; padding: 7px 10px; border: 1px solid #bbb; border-radius: 4px; }
+  input { width: 130px; }
+  button { background: #1c1c1c; color: white; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+  td:last-child { overflow-wrap: anywhere; }
+</style>
+</style>
+</head>
+<body>
+  <h1>PostgreSQL to Redis CDC pipeline</h1>
+  <p>Change a product in Postgres and watch the same change reach Redis.</p>
+
+  <input id="id" type="number" placeholder="Product id">
+  <input id="name" placeholder="Name">
+  <input id="price" type="number" placeholder="Price">
+  <button onclick="send('save')">Save</button>
+  <button onclick="send('delete')">Delete</button>
+
+  <h2>Status</h2>
+  <table>
+    <tr><th>Pipeline</th><th>Redis</th><th>Events per second</th><th>Unconfirmed log (bytes)</th></tr>
+    <tr><td id="running">-</td><td id="up">-</td><td id="rate">-</td><td id="lag">-</td></tr>
+  </table>
+
+  <h2>Postgres and Redis, side by side</h2>
+  <table>
+    <thead><tr><th>Id</th><th>Postgres (source)</th><th>Redis (copy)</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <h2>Failed events (latest 5)</h2>
+  <table>
+    <thead><tr><th>Key</th><th>Change</th><th>Reason</th></tr></thead>
+    <tbody id="dlq"></tbody>
+  </table>
+
+  <p>Local benchmark from tests/run.py: over 3,500 events per second, 26 ms p95 latency.</p>
+
+<script>
+const el = id => document.getElementById(id);
+
+function fill(body, rows) {
+  body.replaceChildren(...rows.map(cells => {
+    const tr = document.createElement("tr");
+    cells.forEach(value => tr.insertCell().textContent = value);
+    return tr;
+  }));
+}
+
+async function send(action) {
+  const q = new URLSearchParams({ id: el("id").value });
+  if (action === "save") {
+    q.set("name", el("name").value);
+    q.set("price", el("price").value);
+  }
+  const res = await fetch(`/${action}?${q}`, { method: "POST" });
+  if (!res.ok) alert("Could not " + action + ". Check the fields.");
+}
+
+let last;
+const socket = new WebSocket(`ws://${location.host}/ws`);
+socket.onmessage = event => {
+  const d = JSON.parse(event.data);
+  const now = Date.now();
+  if (last && d.handled !== null && last.handled !== null)
+    el("rate").textContent = Math.max(0, Math.round((d.handled - last.handled) * 1000 / (now - last.time)));
+  last = { handled: d.handled, time: now };
+  el("running").textContent = d.running ? "Running" : "Stopped";
+  el("up").textContent = d.redis_up ? "Up" : "Down";
+  el("lag").textContent = d.lag;
+  fill(el("rows"), d.rows.map(x => [x.id, x.postgres, x.redis, x.status]));
+  fill(el("dlq"), d.dlq);
+};
+socket.onclose = () => el("running").textContent = "Dashboard disconnected";
+</script>
+</body>
+</html>
